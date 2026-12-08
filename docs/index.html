@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Demurrage &amp; Detention Deadline Guard · Open MSME</title>
+<meta name="description" content="Free offline phone app for exporters and importers in India and the Philippines: record each container's free time per bill of lading, see the last free day, get escalating calendar alerts before demurrage and detention start, and log disputes with evidence against wrong charges.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Demurrage &amp; Detention Deadline Guard">
+<meta property="og:description" content="Count every container's free time, get warned before the meter starts, and argue a wrong invoice with your own count and evidence. On the phone, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">D&amp;D deadline guard</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Export &amp; logistics · India + Philippines</div>
+      <h1>Demurrage &amp; Detention Deadline Guard</h1>
+      <p class="lede">Free time on a container runs out quietly, and nobody from the line rings to say so. This phone app counts each box&rsquo;s free time from your own documents, warns you in escalating steps before demurrage or detention starts, and when the invoice is wrong, sets your count and your evidence against it.</p>
+      <div class="who">
+        <span class="pill">Exporters and importers who handle their own container logistics</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>For every container under every bill of lading it keeps one or more <strong>clocks</strong>: port <strong>demurrage</strong> (a full box sitting in the port, terminal or CFS), line <strong>detention</strong> (the line&rsquo;s box outside the port in your hands), or a <strong>combined</strong> D&amp;D free period where the line quotes one. Each clock has the event that starts it, the event that stops it, the free days, and the tariff after that.</p>
+        <p>From those it works out the <strong>last free day</strong> &mdash; counting from the start date or the day after, skipping the weekdays and declared holidays your terms exclude &mdash; and then, every day:</p>
+        <ul>
+          <li>how many days of free time are left, and a status that escalates: <em>On track</em> &rarr; <em>Plan the move</em> &rarr; <em>Urgent</em> &rarr; <em>Last free day</em> &rarr; <em>Charging</em>;</li>
+          <li>once charging, the bill so far, slab by slab, and what tomorrow will add if nothing moves;</li>
+          <li>a list of every container, loudest first, with the total running up across all of them, kept per currency (lines often bill detention in US dollars while the port bills in rupees or pesos; the app never adds the two).</li>
+        </ul>
+        <p><strong>Phone alerts.</strong> For each running clock it plans four reminders &mdash; a first warning, an urgent warning, the last free day itself and the first charged day &mdash; and hands them to your phone&rsquo;s calendar as an <code>.ics</code> file with an alarm on each. The calendar rings at the hour you choose even when this app is closed.</p>
+        <p><strong>Disputes.</strong> When an invoice arrives, log it against the clock it bills: the app shows its own count beside the amount billed and the difference. Tick the grounds (free time miscounted, Sundays or holidays counted, wrong event dates, rate not per tariff, extension not applied, delay caused by the line or the port, regulatory hold, already paid), list the evidence by reference (EIR, gate pass, delivery order, tariff, emails), keep a dated history of what happened, and record how it ended. It drafts a plain dispute letter for you to edit and send.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Small exporters and importers in India and the Philippines who arrange their own pick-ups, returns and gate-ins &mdash; or who use a CHA or broker but want to keep their own eye on the clock &mdash; and who have paid a detention bill they were sure was wrong but could not prove it.</p>
+
+        <h2>Worked example</h2>
+        <p>An import 40HC, container <code>CSQU3054383</code> (the app checks the ISO 6346 check digit). Detention terms on the delivery order: <strong>7 free days, Sundays excluded</strong>, start date counts as day 1; then US$20 a day for days 1&ndash;7 and US$40 a day after.</p>
+        <ol class="steps">
+          <li>Gated out full on <strong>Tue 1 Dec 2026</strong>. Free days run 1&ndash;5 Dec, skip Sun 6 Dec, then 7 and 8 Dec. <strong>Last free day: Tue 8 Dec.</strong></li>
+          <li>With warnings at 5 and 2 days ahead, the calendar file holds alarms on 3 Dec (plan the move), 6 Dec (urgent), 8 Dec (last free day) and 9 Dec (charging).</li>
+          <li>The empty is returned on <strong>Sat 12 Dec</strong>. Chargeable days are 9, 10, 11 and 12 Dec: 4 &times; US$20 = <strong>US$80</strong>.</li>
+          <li>The line invoices <strong>US$120</strong> &mdash; it counted Sunday 6 Dec against free time. Logged as a dispute, the app shows <em>Billed US$40 more than that</em>; the EIR for 12 Dec goes on the evidence list, and the letter sets out the dates, the count and the grounds.</li>
+        </ol>
+
+        <h2>The rules it works with</h2>
+        <p>The app ships with <strong>no tariff and no free-time figure built in</strong>. Every number is one you enter from your own documents, because they differ by line, port, box type and negotiation, and they change. Check current rules before relying on any figure.</p>
+        <ul>
+          <li><strong>Carrier detention tariff and free time</strong> &mdash; from the line&rsquo;s published tariff, your bill of lading or delivery order, or a negotiated extension. Entered per clock as free days plus day-range slabs.</li>
+          <li><strong>Port / terminal / CFS demurrage (storage)</strong> &mdash; from the facility&rsquo;s scale of rates. In India, the boards of major ports frame their scale of rates under the Major Port Authorities Act, 2021; in the Philippines, tariffs at ports under the Philippine Ports Authority are regulated by the PPA. Check the current schedule.</li>
+          <li><strong>India shipping-line charge guidelines</strong> &mdash; guidance on line charges changes; the app does not encode any of it. Record what applies to you in the free days, slabs and dispute grounds.</li>
+          <li><strong>ISO 6346</strong> &mdash; the container-number check digit, used only to catch a mistyped number.</li>
+        </ul>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/demurrage-detention-deadline-guard.git
+cd demurrage-detention-deadline-guard
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every counting, alert, calendar and dispute rule
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the phone holding your containers, clocks and disputes, and nothing else. No account, no server, no sync, no analytics; the app makes no network calls. Export a CSV of every clock and every dispute from settings now and then &mdash; it is your only backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Last free day, worked out</h3>
+          <p>Start day counted or not, weekdays and holidays excluded from free time, month and year ends handled.</p>
+        </div>
+        <div class="feat">
+          <h3>Escalating status</h3>
+          <p>On track, plan the move, urgent, last free day, charging &mdash; with your own warning distances.</p>
+        </div>
+        <div class="feat">
+          <h3>Slab tariffs</h3>
+          <p>Any number of day ranges at different daily rates, in INR, PHP or USD, counted in integer paise, centavos or cents.</p>
+        </div>
+        <div class="feat">
+          <h3>Calendar alarms</h3>
+          <p>Four reminders per running clock, handed to your phone&rsquo;s calendar so they ring with the app closed.</p>
+        </div>
+        <div class="feat">
+          <h3>What-if</h3>
+          <p>Pick a date: what the bill would be if the box moved that day instead of today.</p>
+        </div>
+        <div class="feat">
+          <h3>Dispute book</h3>
+          <p>Billed versus counted, grounds, evidence by reference, dated history, outcome and amount saved.</p>
+        </div>
+        <div class="feat">
+          <h3>Dispute letter</h3>
+          <p>Dates, free-time terms, slab-by-slab count, grounds and the evidence list, ready to edit and send.</p>
+        </div>
+        <div class="feat">
+          <h3>CSV export</h3>
+          <p>Every clock counted as of today, and every dispute with its outcome.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It knows <strong>no line&rsquo;s or port&rsquo;s tariff</strong>; every free day and rate is what you enter, and it is only as right as those figures. It does <strong>not fetch event dates</strong> from carriers, terminals or port community systems &mdash; you record discharge, gate-out, return, gate-in and loading yourself.</p>
+        <p>Alerts reach you through your phone&rsquo;s <strong>calendar</strong>, not through push notifications from the app; if a date changes, add the calendar file again. Some calendar apps ignore the alarm in an imported file and apply their own default reminder.</p>
+        <p>Once free time is over, <strong>every calendar day is charged</strong>; excluded weekdays and holidays only stretch the free period. If your terms differ, the count will differ. The app does <strong>not</strong> compute GST, VAT or exchange rates, does not store documents or photos (evidence is listed by reference), does not send letters, and does not judge whether a dispute will succeed. It is not legal advice.</p>
+        <p>There is <strong>no cloud sync and no backend</strong>. The register lives on one phone; if the phone is lost, the register goes with it, unless you exported it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
